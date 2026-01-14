@@ -1,0 +1,46 @@
+server:
+  port:  8080
+
+spring:
+  application:
+    name:   xiaozhiAi
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/chat_memory_db
+  datasource:
+    url: jdbc:mysql://localhost:3306/guiguxiaozhi?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+langchain4j:
+  open-ai:
+    chat-model:
+      baseUrl: https://api.deepseek.com/v1
+      api-key: sk-a6446a01ec9c47778b1a6856d07af2ba
+      model-name: deepseek-reasoner
+      log-requests: true
+      log-responses: true
+    streaming-chat-model:
+      baseUrl: https://api.deepseek.com/v1
+      api-key: sk-a6446a01ec9c47778b1a6856d07af2ba
+      model-name: deepseek-reasoner
+      log-requests: true
+      log-responses: true
+  community:
+    dashscope:
+      embedding-model:
+        api-key: sk-71cfda76399140fa9e92b1a6c613387d    # 填入通义千问API key
+        model-name: text-embedding-v4
+        dimension: 1024
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true # 驼峰命名
+
+# 合理化页面数分页合理化参数，默认值为false。
+#  当该参数设置为true时，pageNum<=0时会查询第一页，pageNum>pages（超过总数时），会查询最后一页。默认false 时，直接根据参数进行查询。
+pagehelper:
+  reasonable: true
+  helper-dialect: mysql
